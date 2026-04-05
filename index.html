@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Formation DSN – Excellence RH</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --fuchsia:#C2185B;
+  --fuchsia-dark:#880E4F;
+  --fuchsia-light:#F8BBD9;
+  --fuchsia-pale:#FDE8F2;
+  --white:#FFFFFF;
+  --off-white:#FDF5F9;
+  --text:#1A0010;
+  --text-muted:#6B3A52;
+  --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text);line-height:1.7;}
+
+/* HEADER */
+header{background:linear-gradient(135deg,var(--fuchsia-dark) 0%,var(--fuchsia) 60%,#E91E8C 100%);color:var(--white);padding:0;}
+.header-inner{max-width:1100px;margin:0 auto;padding:2.5rem 2rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap;}
+.logo-wrap{background:rgba(255,255,255,0.15);border-radius:16px;padding:1rem;backdrop-filter:blur(4px);}
+.logo-wrap img{width:120px;height:auto;display:block;}
+.header-text{flex:1;min-width:240px;}
+.badge{display:inline-block;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);color:var(--white);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:4px 14px;border-radius:999px;margin-bottom:1rem;}
+header h1{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:700;line-height:1.2;margin-bottom:.6rem;}
+header p.accroche{font-size:1.05rem;font-weight:300;opacity:.92;max-width:560px;}
+.header-meta{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.2rem;}
+.meta-pill{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:var(--white);padding:6px 16px;border-radius:999px;font-size:.9rem;display:flex;align-items:center;gap:6px;}
+
+/* SECTIONS */
+section{max-width:1100px;margin:0 auto;padding:3rem 2rem;}
+.section-label{font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--fuchsia);margin-bottom:.5rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:600;color:var(--fuchsia-dark);margin-bottom:1.5rem;}
+
+/* OBJECTIFS GRID */
+.objectifs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;}
+.obj-card{background:var(--fuchsia-pale);border-left:4px solid var(--fuchsia);border-radius:var(--radius);padding:1rem 1.2rem;}
+.obj-card p{font-size:.95rem;color:var(--text);}
+.obj-icon{font-size:20px;margin-bottom:.4rem;}
+
+/* INFOS PRATIQUES */
+.infos-band{background:var(--fuchsia-dark);color:var(--white);}
+.infos-inner{max-width:1100px;margin:0 auto;padding:2.5rem 2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.5rem;}
+.info-item{text-align:center;}
+.info-item .ico{font-size:28px;display:block;margin-bottom:.4rem;}
+.info-item strong{display:block;font-size:1.1rem;font-weight:500;}
+.info-item span{font-size:.85rem;opacity:.8;}
+
+/* PROGRAMME ACCORDEON */
+.accordion{border:1px solid var(--fuchsia-light);border-radius:var(--radius);overflow:hidden;margin-bottom:.75rem;}
+.accordion summary{list-style:none;padding:1rem 1.2rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:500;font-size:1rem;background:var(--white);color:var(--fuchsia-dark);transition:background .2s;}
+.accordion summary:hover{background:var(--fuchsia-pale);}
+.accordion[open] summary{background:var(--fuchsia);color:var(--white);}
+.accordion summary::after{content:"＋";font-size:1.1rem;flex-shrink:0;}
+.accordion[open] summary::after{content:"－";}
+.accordion-body{padding:1.2rem 1.4rem;background:var(--off-white);font-size:.95rem;}
+.accordion-body ul{padding-left:1.2rem;}
+.accordion-body li{margin-bottom:.4rem;}
+.tag{display:inline-block;font-size:.75rem;font-weight:500;padding:3px 10px;border-radius:999px;margin-right:.4rem;margin-bottom:.3rem;}
+.tag-vert{background:#E8F5E9;color:#2E7D32;}
+.tag-bleu{background:#E3F2FD;color:#1565C0;}
+.tag-rose{background:var(--fuchsia-pale);color:var(--fuchsia-dark);}
+
+/* CARTE */
+.map-wrap{border-radius:var(--radius);overflow:hidden;border:2px solid var(--fuchsia-light);height:320px;}
+.map-wrap iframe{width:100%;height:100%;border:0;}
+
+/* TÉLÉCHARGEMENTS */
+.dl-grid{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-dl{display:inline-flex;align-items:center;gap:.6rem;background:var(--fuchsia);color:var(--white);text-decoration:none;padding:.8rem 1.6rem;border-radius:999px;font-weight:500;font-size:.95rem;transition:background .2s,transform .15s;}
+.btn-dl:hover{background:var(--fuchsia-dark);transform:translateY(-2px);}
+.btn-dl svg{width:18px;height:18px;fill:currentColor;}
+
+/* MÉTHODES */
+.methodes-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;}
+.meth-card{background:var(--white);border:1px solid var(--fuchsia-light);border-radius:var(--radius);padding:1.2rem;text-align:center;}
+.meth-card .icon{font-size:28px;display:block;margin-bottom:.5rem;}
+.meth-card p{font-size:.875rem;color:var(--text-muted);font-weight:500;}
+
+/* ACCESSIBILITÉ */
+.access-box{background:var(--fuchsia-pale);border-radius:var(--radius);padding:1.5rem 2rem;display:flex;gap:1rem;align-items:flex-start;}
+.access-box .ico{font-size:32px;flex-shrink:0;}
+
+/* DIVIDER */
+.divider{border:none;border-top:1px solid var(--fuchsia-light);max-width:1100px;margin:0 auto;}
+
+/* FOOTER */
+footer{background:var(--fuchsia-dark);color:var(--white);padding:2.5rem 2rem;}
+.footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;}
+footer h4{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:.8rem;opacity:.9;}
+footer p,footer a{font-size:.9rem;opacity:.85;text-decoration:none;color:var(--white);}
+footer a:hover{opacity:1;text-decoration:underline;}
+.footer-bottom{max-width:1100px;margin:1.5rem auto 0;padding-top:1rem;border-top:1px solid rgba(255,255,255,.2);font-size:.8rem;opacity:.6;text-align:center;}
+
+@media(max-width:600px){
+  .header-inner{flex-direction:column;text-align:center;}
+  .header-meta{justify-content:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo-wrap">
+      <img src="Logo_Exrh_2025.png" alt="Logo Excellence RH"/>
+    </div>
+    <div class="header-text">
+      <span class="badge">Formation certifiante</span>
+      <h1>Comprendre et sécuriser la Déclaration Sociale Nominative (DSN)</h1>
+      <p class="accroche">Maîtrisez les fondamentaux de la DSN, réduisez les anomalies et sécurisez vos déclarations — indépendamment de votre logiciel de paie.</p>
+      <div class="header-meta">
+        <span class="meta-pill">📅 9 juin 2026 — 1 journée</span>
+        <span class="meta-pill">🕘 09h00 – 17h00</span>
+        <span class="meta-pill">📍 Le Lamentin, Martinique</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- OBJECTIFS -->
+<section>
+  <p class="section-label">Objectifs</p>
+  <h2 class="section-title">Ce que vous saurez faire à l'issue de la formation</h2>
+  <div class="objectifs-grid">
+    <div class="obj-card"><div class="obj-icon">🎯</div><p>Décrire précisément le rôle et les finalités de la DSN dans le système de protection sociale.</p></div>
+    <div class="obj-card"><div class="obj-icon">🧩</div><p>Expliquer la structure complète d'une DSN (blocs, rubriques, NEODeS) et ses liens avec la paie.</p></div>
+    <div class="obj-card"><div class="obj-icon">🔍</div><p>Analyser un tableau de bord DSN et qualifier une anomalie.</p></div>
+    <div class="obj-card"><div class="obj-icon">🛠️</div><p>Choisir et appliquer une méthode de correction DSN adaptée à chaque situation.</p></div>
+    <div class="obj-card"><div class="obj-icon">✅</div><p>Évaluer le niveau de sécurisation d'une DSN et mettre en place des actions correctives.</p></div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- INFOS PRATIQUES -->
+<div class="infos-band">
+  <div class="infos-inner">
+    <div class="info-item">
+      <span class="ico">👥</span>
+      <strong>Public cible</strong>
+      <span>Gestionnaires de paie juniors, multi-dossiers, sous tension opérationnelle</span>
+    </div>
+    <div class="info-item">
+      <span class="ico">📋</span>
+      <strong>Prérequis</strong>
+      <span>Connaissances de base en paie, logiciel de paie courant</span>
+    </div>
+    <div class="info-item">
+      <span class="ico">⏱️</span>
+      <strong>Durée</strong>
+      <span>1 journée — 7 heures (09h00 – 17h00)</span>
+    </div>
+    <div class="info-item">
+      <span class="ico">📜</span>
+      <strong>Formalisation</strong>
+      <span>Émargement, attestation de fin de formation, évaluation à chaud</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRAMME -->
+<section>
+  <p class="section-label">Programme</p>
+  <h2 class="section-title">Contenu détaillé de la journée</h2>
+
+  <details class="accordion" open>
+    <summary>Module 1 — La DSN dans le système de protection sociale</summary>
+    <div class="accordion-body">
+      <span class="tag tag-rose">Matin</span><span class="tag tag-bleu">Apports structurés</span>
+      <ul>
+        <li>Rôle et finalités de la DSN : qui reçoit quoi, pourquoi</li>
+        <li>Le cycle de vie d'une DSN mensuelle</li>
+        <li>Articulation entre paie, déclaration et protection sociale</li>
+        <li>Les organismes destinataires (URSSAF, caisses de retraite, prévoyance…)</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="accordion">
+    <summary>Module 2 — Structure technique de la DSN</summary>
+    <div class="accordion-body">
+      <span class="tag tag-rose">Matin</span><span class="tag tag-bleu">Schémas visuels</span>
+      <ul>
+        <li>Blocs, rubriques et leur logique d'imbrication</li>
+        <li>Le référentiel NEODeS : lire et interpréter une rubrique</li>
+        <li>Lien entre les lignes de paie et les blocs DSN</li>
+        <li>Atelier : décoder une DSN réelle (cas anonymisé)</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="accordion">
+    <summary>Module 3 — Analyser et qualifier une anomalie</summary>
+    <div class="accordion-body">
+      <span class="tag tag-vert">Après-midi</span><span class="tag tag-bleu">Études de cas</span>
+      <ul>
+        <li>Lecture du tableau de bord DSN (BRC, comptes rendus métier)</li>
+        <li>Typologies d'anomalies : bloquantes vs. non bloquantes</li>
+        <li>Arbre décisionnel de qualification d'une anomalie</li>
+        <li>Exercice progressif : 3 cas de niveaux croissants</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="accordion">
+    <summary>Module 4 — Méthodes de correction DSN</summary>
+    <div class="accordion-body">
+      <span class="tag tag-vert">Après-midi</span><span class="tag tag-bleu">Arbres décisionnels</span>
+      <ul>
+        <li>Correction sur le mois courant vs. régularisation tardive</li>
+        <li>Les annulations-substitutions : quand et comment</li>
+        <li>Signalements événementiels (arrêt maladie, fin de contrat)</li>
+        <li>Mise en pratique : choisir la bonne méthode selon le scénario</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="accordion">
+    <summary>Module 5 — Évaluation et sécurisation</summary>
+    <div class="accordion-body">
+      <span class="tag tag-vert">Fin de journée</span><span class="tag tag-rose">Tour de table</span>
+      <ul>
+        <li>Grille d'auto-évaluation de la sécurisation DSN</li>
+        <li>Bonnes pratiques et points de vigilance récurrents</li>
+        <li>Tour de table de clôture : questions, retours d'expérience</li>
+        <li>Remise de l'attestation de fin de formation</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<hr class="divider"/>
+
+<!-- MÉTHODES PÉDAGOGIQUES -->
+<section>
+  <p class="section-label">Pédagogie</p>
+  <h2 class="section-title">Des méthodes actives et adaptées</h2>
+  <div class="methodes-grid">
+    <div class="meth-card"><span class="icon">📊</span><p>Apports structurés</p></div>
+    <div class="meth-card"><span class="icon">🗺️</span><p>Schémas visuels</p></div>
+    <div class="meth-card"><span class="icon">📂</span><p>Études de cas progressives</p></div>
+    <div class="meth-card"><span class="icon">🌳</span><p>Arbres décisionnels</p></div>
+    <div class="meth-card"><span class="icon">💬</span><p>Échanges guidés</p></div>
+    <div class="meth-card"><span class="icon">✍️</span><p>Auto-évaluation</p></div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ACCESSIBILITÉ -->
+<section>
+  <p class="section-label">Accessibilité & RSE</p>
+  <h2 class="section-title">Une formation inclusive</h2>
+  <div class="access-box">
+    <span class="ico">♿</span>
+    <div>
+      <p><strong>Supports accessibles :</strong> polices adaptées dys, contrastes renforcés, cas pratiques sans manipulation fine.</p>
+      <p style="margin-top:.5rem;">Vous avez un besoin spécifique ? Contactez-nous avant la formation pour que nous puissions adapter les modalités à votre situation.</p>
+      <p style="margin-top:.5rem;"><a href="politique-inclusion.pdf" style="color:var(--fuchsia-dark);font-weight:500;">→ Consulter notre politique d'inclusion et de gestion du handicap</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- TÉLÉCHARGEMENTS -->
+<section>
+  <p class="section-label">Documents</p>
+  <h2 class="section-title">Téléchargez les supports</h2>
+  <div class="dl-grid">
+    <a class="btn-dl" href="programme_DSN.pdf" download>
+      <svg viewBox="0 0 24 24"><path d="M12 16l-4-4h3V4h2v8h3l-4 4zm-6 2h12v2H6v-2z"/></svg>
+      Programme de formation (PDF)
+    </a>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- CARTE -->
+<section>
+  <p class="section-label">Lieu</p>
+  <h2 class="section-title">Centre d'affaires Chatodo — Le Lamentin</h2>
+  <p style="margin-bottom:1rem;color:var(--text-muted);">📍 Centre d'affaires Chatodo, 97232 Le Lamentin, Martinique</p>
+  <div class="map-wrap">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3775.3!2d-60.999!3d14.6!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8c7430000000001%3A0x1!2sCentre+d'affaires+Chatodo%2C+97232+Le+Lamentin%2C+Martinique!5e0!3m2!1sfr!2sfr!4v1680000000000!5m2!1sfr!2sfr"
+      allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="Localisation Centre d'affaires Chatodo Le Lamentin Martinique">
+    </iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div>
+      <h4>Excellence RH</h4>
+      <p>L'humain au cœur des apprentissages</p>
+      <p style="margin-top:.5rem;">Organisme de formation certifié Qualiopi</p>
+    </div>
+    <div>
+      <h4>Contact formateur</h4>
+      <p>Pour toute question sur cette formation :</p>
+      <p style="margin-top:.4rem;"><a href="mailto:info@excellence-rh.fr">📧 info@excellence-rh.fr</a></p>
+      <p><a href="tel:+596596480041">📞 05 96 48 00 41</a></p>
+    </div>
+    <div>
+      <h4>Inclusion & Handicap</h4>
+      <p>Excellence RH s'engage pour l'égalité des chances et l'accessibilité de ses formations à toutes et tous.</p>
+      <p style="margin-top:.5rem;"><a href="politique-inclusion.pdf">→ Politique d'inclusion et de gestion du handicap</a></p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Excellence RH — Tous droits réservés — Centre d'affaires Chatodo, 97232 Le Lamentin, Martinique
+  </div>
+</footer>
+
+</body>
+</html>
